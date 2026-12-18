@@ -3,13 +3,14 @@
 // or FINUI_DIR; the pages workflow checks one out) as well as from this one:
 //
 //   index.html         the guidelines (site/index.html), their script and layout bundled in built/
-//   mockups/           candidates for a logo (mockups/index.html), bundled the same way
+//   mockups/           candidates for a logo (mockups/index.html), bundled the same way: only with --mockups, for a
+//                      local look (tools/serve.sh); the published site has no mockups
 //   finui/             FinUI's stylesheets joined in finui.css, the fonts they name, and FinUI's licence
 //   assets/            every logo file, as the pages link to them
 //   tokens/            the logos' hues
 //   third-party.txt    whose code is in the bundles besides ours and FinUI's
 //
-// npm ci once, then node tools/build-site.mjs <folder>
+// npm ci once, then node tools/build-site.mjs <folder> [--mockups]
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,7 @@ import esbuild from 'esbuild';
 const root = path.resolve(import.meta.dirname, '..');
 
 /** Each page: its template, and where it is published. A template names its files as the published page reaches them. */
-const PAGES = [['site/index.html', 'index.html'], ['mockups/index.html', 'mockups/index.html']];
+const ALL_PAGES = [['site/index.html', 'index.html'], ['mockups/index.html', 'mockups/index.html']];
 /** What is copied as it is: the logos, and their hues. */
 const COPIED = ['assets', 'tokens'];
 
@@ -47,7 +48,7 @@ function notice(metafile) {
 /** Bundles `entries` (files of this repository) into `out`/built, each under a name that changes with what is in it;
  *  answers those names by the file they were made of. It runs on Preact, under React's name: the same components as
  *  FinUI's own site, a tenth of the download. */
-async function bundle(out, finui, entries) {
+async function bundle(out, finui, entries, mockups) {
   const { metafile } = await esbuild.build({
     entryPoints: entries,
     outdir: path.join(out, 'built'),
@@ -60,7 +61,7 @@ async function bundle(out, finui, entries) {
     target: 'es2023',
     minify: true,
     metafile: true,
-    define: { 'process.env.NODE_ENV': '"production"' },
+    define: { 'process.env.NODE_ENV': '"production"', __MOCKUPS__: JSON.stringify(mockups) },
     alias: { react: 'preact/compat', 'react-dom': 'preact/compat' },
     tsconfigRaw: { compilerOptions: { jsx: 'react-jsx', paths: { '@/components/ui/*': [path.join(finui, 'components/ui/*')] } } },
     logLevel: 'error',
@@ -71,7 +72,8 @@ async function bundle(out, finui, entries) {
   return new Map(made.map(([file, { entryPoint }]) => [entryPoint, path.relative(out, path.join(root, file))]));
 }
 
-export async function build(folder, { finui: checkout = process.env.FINUI_DIR || path.join(root, '../finui') } = {}) {
+export async function build(folder, { finui: checkout = process.env.FINUI_DIR || path.join(root, '../finui'), mockups = false } = {}) {
+  const PAGES = ALL_PAGES.filter(([template]) => mockups || !template.startsWith('mockups/'));
   const out = path.resolve(folder);
   const finui = path.resolve(checkout);
   if (!fs.existsSync(path.join(finui, 'registry.json'))) throw new Error(`no FinUI checkout at ${finui} (put it beside FinBranding, or set FINUI_DIR)`);
@@ -99,7 +101,7 @@ export async function build(folder, { finui: checkout = process.env.FINUI_DIR ||
   // What each template names, as a file of this repository: its address read from where the page is published.
   const named = (template, page) => [...read(template).matchAll(ADDRESS)].map(([file]) => path.posix.join(path.posix.dirname(page), file));
   const wanted = new Set(PAGES.flatMap(([template, page]) => named(template, page)));
-  const built = await bundle(out, finui, [...wanted].filter((file) => /^(site|mockups)\//.test(file)));
+  const built = await bundle(out, finui, [...wanted].filter((file) => /^(site|mockups)\//.test(file)), mockups);
   // A file that keeps its name is told from an older one by its query.
   built.set('finui/finui.css', `finui/finui.css?v=${stamp(css)}`);
   for (const f of wanted) if (f.startsWith('tokens/')) built.set(f, `${f}?v=${stamp(read(f))}`);
@@ -120,13 +122,13 @@ function filledIn(html, template, page, built) {
 }
 
 if (import.meta.main) {
-  const [, , folder] = process.argv;
+  const [folder] = process.argv.slice(2).filter((a) => a !== '--mockups');
   if (!folder) {
-    console.error('node tools/build-site.mjs <folder>');
+    console.error('node tools/build-site.mjs <folder> [--mockups]');
     process.exit(1);
   }
   try {
-    await build(folder);
+    await build(folder, { mockups: process.argv.includes('--mockups') });
   } catch (e) {
     console.error(e.message);
     process.exit(1);

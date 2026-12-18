@@ -3,7 +3,6 @@
 // only routes between them.
 
 import { useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
-import { Status } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Callout } from '@/components/ui/callout';
 import { Card } from '@/components/ui/card';
@@ -130,18 +129,6 @@ const WHICH: ReactNode[][] = [
   ['An interface colour', <Mono>FinUI tokens.css</Mono>, 'Every colour of a page is a FinUI token; the logos’ hues are in tokens/brand.css.'],
 ];
 
-const STATUS: [string, 'done' | 'open', string][] = [
-  ['The five logos', 'done', 'In each README, favicon and page: FinStats’ sidebar, sign-in and profile, FinUI’s and FinMotion’s top bars, the docs’ header, the QA repository’s README.'],
-  ['The five wordmarks', 'done', 'The mark and the name in Inter 750, drawn as outlines, for light and dark grounds.'],
-  ['PNGs', 'done', 'Every form rendered from its SVG and checked against it.'],
-  ['Interface colour and type', 'done', 'FinUI’s tokens and its two bundled fonts.'],
-  ['Clear space and smallest size', 'open', 'Proposed here, not yet confirmed by the owner.'],
-  ['The wordmark’s weight', 'open', 'Inter 750, as FinUI’s top bar sets the brand; FinStats’ own sidebar sets the name at 650.'],
-  ['A favicon.ico for FinUI, FinMotion and the docs', 'open', 'Only FinStats ships one; the others use the SVG.'],
-];
-const StatusBadge = ({ st }: { st: 'done' | 'open' }) => (st === 'done'
-  ? <Status tone="good" icon="check">Done</Status>
-  : <Status tone="warning" icon="clock">Open</Status>);
 
 const DAY_NIGHT: [string, string][] = [['Ground', '--bg'], ['Card', '--bg-2'], ['Sunken', '--bg-sunken'], ['Hairline', '--border'], ['Ink', '--text'], ['Soft', '--text-muted'],
   ['Seal', '--accent'], ['Links', '--accent-hi'], ['Good', '--good'], ['Warning', '--warning'], ['Serious', '--serious'], ['Critical', '--critical'],
@@ -251,9 +238,6 @@ export function Overview() {
       <Section id="home-pages" n="08" title="The guidelines" sub="Seven pages with the long form.">
         <Fill>{PAGES.map((p) => <Card key={p.key} href={`#/${p.key}`} title={<><Mono>{p.n}</Mono> {p.label}</>} sub={p.blurb} />)}</Fill>
       </Section>
-      <Section id="home-status" n="09" title="Status">
-        <Table head={['What', 'State', '']} rows={STATUS.map(([w, st, n]) => [w, <StatusBadge st={st} />, n])} />
-      </Section>
     </div>
   );
 }
@@ -271,7 +255,7 @@ export const PAGES: Page[] = [
     lede: 'Each project draws FinStats’ play triangle its own way, in its own hue, always as a gradient. Three files each: the rounded tile, and the bare mark for light and for dark grounds.',
     blurb: 'Three forms, the grid they are drawn on, every ground, room and size, and what never to do.',
     sections: [
-      ['forms', 'Forms', 'layers', 'The bare mark inside a page, the rounded tile where the logo stands alone. In the owner’s words: tile none on pages and in a sidebar, the rounded tile on a GitHub README and the like.', () => (
+      ['forms', 'Forms', 'layers', 'The bare mark inside a page, the rounded tile where the logo stands alone: no tile on pages and in a sidebar, the rounded tile on a GitHub README and the like.', () => (
         <Grid n={3}>
           <Card title="On the rounded tile" sub="logo.svg"><Stack><Pair light={<Img src={svg('finstats', 'logo')} size={64} />} dark={<Img src={svg('finstats', 'logo')} size={64} />} /><p>Where the logo stands alone: a README (88 px, centred above the title), a favicon, an app icon. The tile is the project’s own dark gradient, the same in both themes.</p></Stack></Card>
           <Card title="Bare" sub="mark-light.svg and mark-dark.svg"><Stack><Pair light={<Img src={svg('finstats', 'mark-light')} size={56} />} dark={<Img src={svg('finstats', 'mark-dark')} size={56} />} /><p>Inside a page: a sidebar, a top bar, a sign-in, a footer, the docs’ header. The light ground gets the deeper stops so the mark holds on paper.</p></Stack></Card>
@@ -286,7 +270,7 @@ export const PAGES: Page[] = [
             <Fact label="Gradient">Two stops of the project’s hue, from the top left (17, 13) to the bottom right (54, 51). Never a flat fill.</Fact>
             <Fact label="Tile">A darker gradient of the same hue, corner to corner. The mark on it uses the dark-ground stops.</Fact>
             <Fact label="Title"><span>Every SVG has <Mono>role="img"</Mono>, <Mono>aria-label</Mono> and a <Mono>{'<title>'}</Mono>. Beside a written name it is decoration: <Mono>alt=""</Mono>.</span></Fact>
-            <Fact label="Glyphs">FinStats the sliced play, FinUI blocks, FinMotion onion skin, the docs lines of a page, the QA suites hazard tape. A new project gets its own from the owner’s mockups.</Fact>
+            <Fact label="Glyphs">FinStats the sliced play, FinUI blocks, FinMotion onion skin, the docs lines of a page, the QA suites hazard tape. A new project gets a glyph of its own, in the same family.</Fact>
           </Facts>
         </Card>
       )],
@@ -303,7 +287,6 @@ export const PAGES: Page[] = [
       ['room', 'Room and size', 'move', 'A quarter of the tile’s width clear on every side; 16 px at the smallest.', () => (
         <Stack>
           <RoomCards />
-          <Callout tone="info" title="Proposed here">The clear space and the smallest size are rules these guidelines add. They wait on the owner’s word.</Callout>
         </Stack>
       )],
       ['never', 'Never', 'ban', 'What the logo is never made to do.', () => <Grid n={4}>{donts(LOGO_DONTS)}</Grid>],
@@ -346,7 +329,6 @@ export const PAGES: Page[] = [
       ['room', 'Clear space', 'move', 'A quarter of the wordmark’s height on every side.', () => (
         <Stack>
           <RoomCards />
-          <Callout tone="info" title="Proposed here">Like the logo’s, the wordmark’s clear space is new in these guidelines and waits on the owner’s word.</Callout>
         </Stack>
       )],
       ['never', 'Never', 'ban', 'What the wordmark and the name beside a mark are never made to do.', () => <Grid n={3}>{donts(WORDMARK_DONTS)}</Grid>],

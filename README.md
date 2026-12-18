@@ -52,7 +52,7 @@ branding/
 │   └── png/           every logo as .png at 16, 32, 48, 64, 128, 180, 192, 256, 512 and 1024 px (generated)
 ├── tokens/            brand.css: the logos' hues (interface colours are FinUI's tokens.css)
 ├── site/              the guidelines in TSX on FinUI: app.tsx (the shell), pages.tsx (the words), parts.tsx, site.css (layout only)
-├── mockups/           candidates for a logo, at /mockups/ on the site
+├── mockups/           candidates for a logo, built only for a local look (tools/serve.sh), never published
 ├── tools/             render-png.sh, make-wordmarks.py, build-site.mjs and serve.sh
 └── .github/workflows/ pages.yml: the site, built and published on every push to main
 ```

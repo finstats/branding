@@ -33,13 +33,16 @@ export const BarMarks = ({ base }: { base: string }) => (['light', 'dark'] as co
   <img key={theme} className={`site-logo site-logo--${theme}`} src={`${base}assets/svg/finstats-mark-${theme}.svg`} width={22} height={22} alt="" />
 ));
 
-/** The bar across the top: the name, the seven pages, the mockups and the docs, and the theme. `base` leads to the
+/** Set by tools/build-site.mjs: the mockups are built for a local look (--mockups) and never published. */
+declare const __MOCKUPS__: boolean;
+
+/** The bar across the top: the name, the seven pages, the mockups (in a local build) and the docs, and the theme. `base` leads to the
  *  guidelines from the page it is on. */
 export function Bar({ base, current }: { base: string; current: string | null }) {
   const [theme, setTheme] = useTheme();
   const links = [
     ...PAGES.map((p) => ({ key: p.key, href: `${base}#/${p.key}`, label: p.label })),
-    { key: 'mockups', href: `${base}mockups/`, label: 'Mockups' },
+    ...(__MOCKUPS__ ? [{ key: 'mockups', href: `${base}mockups/`, label: 'Mockups' }] : []),
     { key: 'docs', href: DOCS, label: 'Docs' },
   ];
   return (

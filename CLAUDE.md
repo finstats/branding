@@ -54,7 +54,7 @@ assets/png/<project>-<form>-<size>.png   rendered from them, 16 to 1024 px
 tokens/brand.css                         the logos' hues, the only colour literals in this repository
 site/                                    the guidelines; tools/build-site.mjs bundles them with FinUI
 tools/                                   render-png.sh, make-wordmarks.py, build-site.mjs, serve.sh
-mockups/                                 candidates for a logo, served at /mockups/ (see below)
+mockups/                                 candidates for a logo, local only (see below)
 .github/workflows/pages.yml              builds the site on every push to main and publishes it
 ```
 
@@ -89,7 +89,7 @@ Files, Rules) switched by the hash without a reload. `#/<page>/<section>` opens 
 section's id is `<page>-<section>`. The overview is a brand page: the logos with their downloads first, the wordmark,
 clear space and size, colour, icons, do and don't, which file to use, the pages, the status. Each page opens with a numbered chip,
 a statement as its title and a line under it, then its numbered sections with FinUI's sections list beside them.
-Keys: `1` to `7` open the pages, `0` the overview, `[` and `]` step. The top bar also leads to the mockups and to the
+Keys: `1` to `7` open the pages, `0` the overview, `[` and `]` step. The top bar also leads to the mockups (in a local build) and to the
 documentation at <https://finstats.no/>.
 
 **Every rule is shown, not only said** (the owner, 2026-10-09: the pictures of what not to do are what they liked):
@@ -108,7 +108,9 @@ use `<Fill>`), colours are strips and tables rather than tall cards, and a card 
 
 ## Mockups
 
-Candidates for a logo live in `mockups/` and are served at `/mockups/`, beside the guidelines and made of FinUI the same
+Candidates for a logo live in `mockups/`. They are built only by `tools/serve.sh` (`build-site.mjs --mockups`), at
+`/mockups/` beside the guidelines and with a link in the top bar, and never on the published site, which shows the brand as it is
+and nothing still being decided (no status list, no "waits on the owner") and made of FinUI the same
 way (the top bar, cards, theme frames; `mockups.css` places them). `glyphs.ts` draws each candidate on the logos' 64-unit
 grid as a mask, inside the bare mark's crop, and the page paints the project's gradient through it, reading the stops
 from `tokens/brand.css`; a project's "today" card shows its real file. A candidate is never used anywhere until the

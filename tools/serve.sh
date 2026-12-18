@@ -5,5 +5,5 @@
 set -eu
 root=$(dirname "$0")/..
 [ -d "$root/node_modules/esbuild" ] || { echo "run npm ci first: the site is bundled with esbuild" >&2; exit 1; }
-node "$root/tools/build-site.mjs" "$root/_site"
+node "$root/tools/build-site.mjs" "$root/_site" --mockups
 exec python3 -m http.server "${PORT:-8097}" --bind 127.0.0.1 --directory "$root/_site"
