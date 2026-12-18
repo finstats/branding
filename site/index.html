@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <title>FinStats Branding</title>
+  <link rel="icon" href="assets/svg/finstats-logo.svg" type="image/svg+xml">
+  <meta name="description" content="How the logos, names, colours and type of FinStats, FinUI, FinMotion, the docs and the QA suites are used, and where to get them.">
+  <script>try { const t = localStorage.getItem('finbranding.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* the device decides */ }</script>
+  <!-- FinUI's stylesheets joined, then the logos' hues (the one set of colours FinUI does not hold), then the site's layout.
+       tools/build-site.mjs puts the built files in place of these. -->
+  <link rel="stylesheet" href="finui/finui.css">
+  <link rel="stylesheet" href="tokens/brand.css">
+  <link rel="stylesheet" href="site/site.css">
+  <script type="module" src="site/main.tsx"></script>
+</head>
+<body>
+  <div id="site" class="site-root"><p class="site-loading">Loading FinStats Branding…</p></div>
+  <noscript><p class="site-loading">The guidelines are drawn by FinUI, with JavaScript. Every file is in assets/svg/ and assets/png/.</p></noscript>
+</body>
+</html>

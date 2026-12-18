@@ -1,0 +1,85 @@
+/* The guidelines site's layout, and nothing else: every part on the page is a FinUI component, which draws itself.
+   This file places them and sizes the logos; it names no colour, edge or type of its own. */
+.site-root { --site-top: 56px; display: flex; flex-direction: column; min-height: 100vh; }
+.site-loading { padding: 40px; }
+/* The FinStats mark in the top bar, without its tile: one file per theme, the other hidden. */
+.site-logo { display: inline-block; vertical-align: -3px; }
+.site-logo--dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-logo--light { display: none; } :root:not([data-theme="light"]) .site-logo--dark { display: inline-block; } }
+:root[data-theme="dark"] .site-logo--light { display: none; }
+:root[data-theme="dark"] .site-logo--dark { display: inline-block; }
+/* Out of sight until the keyboard comes to it. */
+.site-skip:not(:focus) { position: absolute; top: -100px; left: 12px; }
+.site-skip:focus { position: absolute; top: 10px; left: 12px; z-index: 40; }
+.site-probe { position: absolute; visibility: hidden; pointer-events: none; }
+.site-main { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 18px 24px 40px; }
+.site-foot { width: 100%; max-width: 1320px; margin: 0 auto; padding: 18px 24px 28px; }
+
+/* ---- a page, its sections and the list of them beside it */
+.site-page { display: grid; gap: 18px; min-width: 0; }
+.site-hero { padding: 28px 0 12px; }
+.site-section { display: grid; gap: 14px; padding-top: 30px; scroll-margin-top: calc(var(--site-top) + 12px); min-width: 0; }
+.site-sections { grid-template-columns: 210px minmax(0, 1fr); gap: 20px 36px; }
+.site-side { position: sticky; top: calc(var(--site-top) + 18px); align-self: start; min-width: 0; }
+.site-side .fui-sections__nav { position: static; }
+
+/* ---- arrangements */
+.site-grid { display: grid; gap: 12px; min-width: 0; }
+.site-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.site-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.site-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.site-stack { display: grid; gap: 12px; min-width: 0; }
+/* Cards that fill their row, so an odd count leaves no hole at the end. */
+.site-fill { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-fill > * { flex: 1 1 260px; }
+.site-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.site-example { display: flex; align-items: baseline; gap: 10px; }
+.site-titled { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.site-ground .mono { overflow-wrap: anywhere; }
+
+/* ---- grounds: FinUI's theme-frame, holding a logo in the middle */
+.site-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.site-ground { justify-items: center; align-content: center; min-height: 120px; }
+.site-ground > .site-stack { justify-items: start; width: 100%; }
+.site-ground > .site-row { justify-content: center; align-items: end; }
+/* Clear space: a frame a quarter of the tile's width (or the wordmark's height) away from it on every side. */
+.site-space { padding: 16px; }
+.site-space.site-space--wordmark { padding: 8px; }
+.site-wordmark { width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+/* Colour as blocks on a ground: FinUI's swatch, as large as its cell. */
+.site-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 8px; width: 100%; }
+.site-strip.site-strip--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Eight to a row while each block has room for its name, four when it would not. */
+.site-ground:has(> .site-strip) { container-type: inline-size; }
+@container (max-width: 600px) { .site-strip.site-strip--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.site-boxed { padding: 10px; }
+.site-stacked { flex-direction: column; gap: 4px; }
+.site-block { display: grid; gap: 6px; min-width: 0; }
+.site-block .fui-swatch { display: flex; width: 100%; }
+.site-block .fui-swatch--bars > span { width: 100%; height: 44px; border-radius: var(--radius-control); }
+.site-size { display: inline-grid; justify-items: center; gap: 6px; }
+.site-sizes { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.site-readme { display: grid; justify-items: center; gap: 10px; }
+
+/* ---- what the logo is never made to do */
+.site-flat { display: inline-block; line-height: 0; }
+.site-stretched, .site-tilted, .site-shadowed, .site-shifted { display: inline-block; }
+.site-stretched { transform: scaleX(1.45); }
+.site-tilted { transform: rotate(-14deg); }
+.site-shadowed { filter: drop-shadow(0 6px 6px var(--shadow)); }
+.site-shifted { filter: hue-rotate(260deg); }
+.site-pixel img { image-rendering: pixelated; }
+
+@media (max-width: 1100px) {
+  .site-grid--3, .site-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .site-sections { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .site-side { position: static; }
+}
+@media (max-width: 700px) {
+  .site-grid--2, .site-grid--3, .site-grid--4 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .site-main, .site-foot { padding-left: 14px; padding-right: 14px; }
+}

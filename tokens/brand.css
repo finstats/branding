@@ -1,0 +1,24 @@
+/* The logos' own colours: each project's hue as the two stops of its gradient, on a dark ground and on a light one,
+   and the stops of its tile. These are the values the SVGs in assets/svg/ are drawn with; change them there first. Every
+   other colour is FinUI's (its tokens.css), so nothing here names a colour an interface uses. */
+:root {
+  --finstats-dark-0: #c3b1ff;  --finstats-dark-1: #7d4ff2;
+  --finstats-light-0: #8a5cf5; --finstats-light-1: #5a2fd4;
+  --finstats-tile-0: #2a2536;  --finstats-tile-1: #17151d;
+
+  --finui-dark-0: #9ff0e0;     --finui-dark-1: #1fae95;
+  --finui-light-0: #1a9a85;    --finui-light-1: #0d6b5c;
+  --finui-tile-0: #1f2f2d;     --finui-tile-1: #121a19;
+
+  --finmotion-dark-0: #ffd89a; --finmotion-dark-1: #e8891c;
+  --finmotion-light-0: #d9821a; --finmotion-light-1: #9e5307;
+  --finmotion-tile-0: #33291d; --finmotion-tile-1: #1a1510;
+
+  --docs-dark-0: #b4cdff;      --docs-dark-1: #4a7cf0;
+  --docs-light-0: #3f6fe0;     --docs-light-1: #2348a8;
+  --docs-tile-0: #212838;      --docs-tile-1: #13161e;
+
+  --qa-dark-0: #ecff8f;        --qa-dark-1: #9ccc1a;
+  --qa-light-0: #86b300;       --qa-light-1: #4d6b00;
+  --qa-tile-0: #252a1a;        --qa-tile-1: #131610;
+}

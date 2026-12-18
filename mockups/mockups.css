@@ -1,0 +1,14 @@
+/* The mockups' layout, and nothing else: like site.css, it places what FinUI draws and sizes the logos. */
+.mk-large { zoom: 1.3; white-space: nowrap; }
+.mk-sizes { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.mk-family { display: grid; gap: 14px; justify-items: start; }
+.mk-tiles { display: flex; flex-wrap: wrap; gap: 12px; }
+.mk-picks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.site-ground:has(> .mk-family), .site-ground:has(> .mk-sizes) { justify-items: start; gap: 20px; }
+@media (max-width: 700px) {
+  .site-pair:has(> .site-ground > .mk-sizes), .site-pair:has(> .site-ground > .mk-family) { grid-template-columns: minmax(0, 1fr); }
+}
+/* A picker wider than a phone scrolls in its row, never the page. */
+.mk-picks { min-width: 0; }
+.mk-picks > .site-row { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+.mk-picks .fui-segmented { min-width: 0; flex: 0 1 auto; }
